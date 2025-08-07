@@ -18,8 +18,8 @@ vim.opt.smartindent = true
 -- vim.opt.undofile = true
 
 -- Conceal level
-vim.opt.conceallevel = 3
-vim.opt.foldmethod = "syntax"
+vim.opt.conceallevel = 2
+-- vim.opt.foldmethod = "syntax"
 
 -- Searching
 vim.opt.hlsearch = false

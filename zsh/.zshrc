@@ -20,6 +20,22 @@ setopt SHARE_HISTORY
 source ~/.antidote/antidote.zsh
 antidote load
 
+### Catppuccin fzf
+export FZF_DEFAULT_OPTS=" \
+--color=bg+:#363A4F,bg:#24273A,spinner:#F4DBD6,hl:#ED8796 \
+--color=fg:#CAD3F5,header:#ED8796,info:#C6A0F6,pointer:#F4DBD6 \
+--color=marker:#B7BDF8,fg+:#CAD3F5,prompt:#C6A0F6,hl+:#ED8796 \
+--color=selected-bg:#494D64 \
+--color=border:#363A4F,label:#CAD3F5"
+
+### nnn
+# export NNN_OPTS="adeHi"
+export NNN_TERMINAL="alacritty"
+export NNN_PLUG="c:fzcd;o:fzopen"
+export NNN_USE_EDITOR=1
+export VISUAL=nvim
+export EDITOR=nvim
+
 ### Tmuxifier
 export PATH="$HOME/.tmux/plugins/tmuxifier/bin:$PATH"
 eval "$(tmuxifier init -)"
@@ -28,14 +44,12 @@ eval "$(tmuxifier init -)"
 export PATH="$HOME/External/openshift-client-linux:$PATH"
 
 ### Prompt
-
 autoload -U promptinit && promptinit && prompt pure
 autoload -U compinit && compinit
 
 ### Aliases
-alias v=nvim
+alias vim=nvim
 alias t=tmux
-alias e=exit
 
 alias tns="tmuxifier new-session"
 alias tls="tmuxifier load-session"
@@ -50,4 +64,12 @@ alias ga="git add"
 alias gc="git commit -m"
 alias gP="git push"
 
+alias n="nnn -adeHi"
+
 fastfetch
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/oeuvre/External/google-cloud-sdk/path.zsh.inc' ]; then . '/home/oeuvre/External/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/oeuvre/External/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/oeuvre/External/google-cloud-sdk/completion.zsh.inc'; fi
