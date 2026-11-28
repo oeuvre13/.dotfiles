@@ -1,0 +1,13 @@
+# ~/.config/wofi/config — floating, centered launcher
+show=drun
+location=center
+width=560
+height=380
+prompt=Search…
+allow_images=true
+image_size=26
+insensitive=true
+matching=fuzzy
+no_actions=true
+hide_scroll=true
+gtk_dark=true

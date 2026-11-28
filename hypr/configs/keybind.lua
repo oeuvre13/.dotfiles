@@ -8,7 +8,9 @@ local function key(k) return mod .. " + " .. k end
 
 hl.bind(key("Return"), hl.dsp.exec_cmd(v.terminal))
 hl.bind(key("W"),      hl.dsp.window.close())          -- was: killactive
-hl.bind(key("M"),      hl.dsp.exit())                  -- was: exit
+--hl.bind(key("M"),      hl.dsp.exit())                  -- was: exit
+hl.bind(key("M"),         hl.dsp.exec_cmd("loginctl lock-session")) -- lock
+hl.bind(key("SHIFT + M"), hl.dsp.exit())                            -- log out
 hl.bind(key("E"),      hl.dsp.exec_cmd(v.fileManager))
 hl.bind(key("V"),      hl.dsp.window.float({ action = "toggle" })) -- was: togglefloating
 hl.bind(key("R"),      hl.dsp.exec_cmd(v.menu))

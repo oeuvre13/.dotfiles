@@ -15,5 +15,8 @@ vim.keymap.set("n", "N", "Nzzzv")
 -- Yank to system clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y')
 
+-- Paste from system clipboard
+vim.keymap.set({ "n", "v" }, "<leader>p", '"+p')
+
 -- Disable key
 vim.keymap.set({ "n", "v" }, "<space>", "<nop>")

@@ -2,7 +2,7 @@
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 -- (Program variables moved to configs/vars.lua)
 
-hl.env("GTK_THEME", "Adwaita-dark")
+hl.env("GTK_THEME", "Adwaita")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("QT_QPA_PLATFORMTHEME", "wayland")
 hl.env("XCURSOR_SIZE", "24")

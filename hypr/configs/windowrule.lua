@@ -40,3 +40,10 @@
 --     },
 --     no_focus = true,
 -- })
+
+-- Blur behind wofi; ignore_alpha keeps the transparent shadow area unblurred
+hl.layer_rule({
+    match = { namespace = "wofi" },
+    blur = true,
+    ignore_alpha = 0.5,
+})

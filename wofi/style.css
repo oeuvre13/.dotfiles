@@ -1,0 +1,74 @@
+/* ~/.config/wofi/style.css — Catppuccin Macchiato, cyan accent to match Hyprland borders */
+
+@define-color base     #24273a;
+@define-color surface0 #363a4f;
+@define-color surface1 #494d64;
+@define-color text     #cad3f5;
+@define-color subtext  #a5adcb;
+@define-color crust    #181926;
+@define-color accent   #00ffff;  /* same as general.col.active_border */
+
+* {
+  font-family: monospace;
+  font-size: 14px;
+}
+
+/* The wofi surface itself stays invisible; the card below is what "floats". */
+window {
+  background-color: transparent;
+}
+
+/* The floating card: translucent so Hyprland's blur shows through, with a soft shadow */
+#outer-box {
+  /*margin: 18px;*/                          /* room for the shadow */
+  padding: 14px;
+  background-color: alpha(@base, 0.82);
+  border: 2px solid @accent;
+  border-radius: 10px;                   /* same as decoration.rounding */
+  /*box-shadow: 0 8px 24px alpha(@crust, 0.65);*/
+}
+
+#input {
+  margin-bottom: 12px;
+  padding: 9px 14px;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+  background-color: alpha(@surface0, 0.85);
+  color: @text;
+  box-shadow: none;
+  caret-color: @accent;
+}
+
+#input:focus {
+  border-color: @accent;
+}
+
+#inner-box, #scroll {
+  background-color: transparent;
+}
+
+#entry {
+  margin: 1px 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+#entry:selected {
+  background-color: alpha(@accent, 0.12);
+  border-color: alpha(@accent, 0.45);
+}
+
+#text {
+  margin-left: 10px;
+  color: @text;
+}
+
+#entry:selected #text {
+  color: @accent;
+  font-weight: bold;
+}
+
+#img {
+  margin-right: 2px;
+}
