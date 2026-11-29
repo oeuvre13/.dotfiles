@@ -28,7 +28,6 @@ copy-on-select = clipboard
 right-click-action = paste
 background-opacity = 0.9
 
-keybind = ctrl+f=text:cd "$(fd -H . /home/oeuvre -t d | fzf)" && tmux\n
 # window-padding-x = 2
 #
 # # Spacing around the equals sign does not matter.

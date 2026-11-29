@@ -73,3 +73,44 @@ if [ -f '/home/oeuvre/External/google-cloud-sdk/path.zsh.inc' ]; then . '/home/o
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/home/oeuvre/External/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/oeuvre/External/google-cloud-sdk/completion.zsh.inc'; fi
+
+### Key Shortcuts
+# ---- Quick notes: Ctrl+N at the prompt (or run `qn` / `qn some name`) ----
+qn() {
+  local dir="$HOME/Documents/quick-notes"
+  local name="$*"
+  if [[ -z "$name" ]]; then
+    read -r "name?Note name: " || return 1
+  fi
+  name="${name//\//-}"                       # "/" can't be in a filename
+  [[ -z "${name// }" ]] && { echo "Cancelled (no name)."; return 1; }
+  mkdir -p "$dir"
+  local file="$dir/$(date +%Y%m%d)_${name// /-}.md"
+  [[ -e "$file" ]] || printf '# %s\n\n' "$name" > "$file"   # don't overwrite an existing note
+  nvim + "$file"                             # open with the cursor on the last line
+}
+
+_qn_widget() {
+  BUFFER="qn"
+  zle accept-line
+}
+zle -N _qn_widget
+bindkey '^N' _qn_widget
+
+# ---- Ctrl+F: pick a folder with fzf, cd into it, start tmux ----
+_fcd_tmux() {
+  local dir
+  dir=$(fd -H -t d . "$HOME" \
+          --exclude .git --exclude node_modules --exclude .cache \
+        | fzf --prompt="cd > " --height=40% --reverse) \
+    || { zle reset-prompt; return }          # Esc / Ctrl+C: do nothing
+
+  if [[ -n "$TMUX" ]]; then
+    BUFFER="cd ${(q)dir}"                    # already in tmux: just cd
+  else
+    BUFFER="cd ${(q)dir} && tmux"
+  fi
+  zle accept-line
+}
+zle -N _fcd_tmux
+bindkey '^F' _fcd_tmux

@@ -47,3 +47,10 @@ hl.layer_rule({
     blur = true,
     ignore_alpha = 0.5,
 })
+
+-- Always open Okular on workspace 4
+hl.window_rule({
+    name      = "okular-ws4",
+    match     = { class = "^(org.kde.okular)$" },
+    workspace = "4",
+})

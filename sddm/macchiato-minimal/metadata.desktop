@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Macchiato Minimal
+Description=Catppuccin Macchiato login screen matching the Hyprland/hyprlock setup
+Author=oeuvre
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=macchiato-minimal
+Theme-API=2.0
+QtVersion=6
